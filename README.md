@@ -25,8 +25,8 @@ guardadas, red ni pruebas automatizadas.
 
 ## 🎬 Vista rápida
 
-No se incluyen capturas: el repositorio trae los JAR de JavaFX sin las bibliotecas nativas, así que la ventana no se
-pudo abrir de forma automatizada en esta revisión. Flujo real de uso según el código:
+Flujo real de uso, comprobado en la ventana (imágenes en [Capturas](#-capturas)). El repositorio trae los JAR de JavaFX
+sin las bibliotecas nativas, así que para abrirla hace falta un JavaFX instalado aparte:
 
 ```text
 Menú "Nueva Partida" (Ctrl+N)  -->  elegir número de discos (1 a 10)
@@ -42,6 +42,25 @@ Los n discos en la 3.ª torre --> "Perfectooo!!!!" si moves = 2^n - 1, si no "Bi
         |
         +--> Botón "Solución Automática": anima los 2^n - 1 movimientos (0,5 s cada uno) y abre la lista de pasos
 ```
+
+## 📱 Capturas
+
+Capturas reales de la aplicación en ejecución, tomadas en una pantalla virtual de Linux (Xvfb). El marco de la ventana y las fuentes pueden variar en Windows o macOS. Se usó JDK 21 con el paquete `openjfx` de Ubuntu (JavaFX 11).
+
+<table>
+  <tr>
+    <td align="center" valign="top"><img src="docs/screenshots/partida-seis-discos.png" width="400" alt="Tres torres con seis discos de colores en la torre inicial, contador en 0 y cronómetro" /><br /><sub>Partida nueva con 6 discos</sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/elegir-discos.png" width="400" alt="Diálogo Numero de Discos con el valor 6" /><br /><sub>Elección del número de discos (1 a 10)</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="docs/screenshots/arrastrar-disco.png" width="400" alt="Disco amarillo en el aire mientras se arrastra entre dos torres" /><br /><sub>Arrastrando un disco con el ratón</sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/movimiento-incorrecto.png" width="400" alt="Aviso Movimiento Incorrecto" /><br /><sub>Aviso al soltar un disco sobre otro menor</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="docs/screenshots/solucion-optima.png" width="400" alt="Tres discos en la torre destino y el aviso Perfectooo, 7 movimientos" /><br /><sub>Victoria con la solución óptima (7 movimientos)</sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/solucion-automatica.png" width="400" alt="Solución automática en marcha con seis discos y la ventana Pasos de la Solución" /><br /><sub>Solución automática con la lista de pasos</sub></td>
+  </tr>
+</table>
 
 ## ✨ Características
 
@@ -135,7 +154,7 @@ java -cp out Algoritmo.Algoritmo
 
 También puedes abrir la carpeta como proyecto en **Apache NetBeans** con una biblioteca `JAVAFX` apuntando a tu SDK (F6 ejecuta el juego).
 
-> La compilación y la demo de consola se verificaron; el arranque de la ventana no se pudo verificar (ver Vista rápida).
+> Se verificaron la compilación, la demo de consola y el arranque de la ventana (JDK 21 y JavaFX 11 de Ubuntu, paquete `openjfx`). No se probó con el SDK 23.0.1.
 
 <details>
 <summary>Configuración del proyecto NetBeans</summary>
@@ -148,12 +167,13 @@ También puedes abrir la carpeta como proyecto en **Apache NetBeans** con una bi
 
 ## 🧪 Pruebas
 
-No hay pruebas automatizadas (ni carpeta `test/`). `Solución Automática` reinicia el tablero (movimientos y cronómetro) antes de reproducir la solución; comprobado solo por análisis de la lógica de pilas y compilación, no en la ventana. Verificación manual: jugar una partida con distintos números de
+No hay pruebas automatizadas (ni carpeta `test/`). `Solución Automática` reinicia el tablero (movimientos y cronómetro) antes de reproducir la solución; la reproducción se comprobó en la ventana, completa con 3 discos y en parte con 6. Verificación manual: jugar una partida con distintos números de
 discos y contrastar el contador con 2^n − 1.
 
 ## 🚧 Lo que todavía no existe
 
-- Pruebas unitarias, CI, LICENSE y capturas de pantalla.
+- Pruebas unitarias, CI y LICENSE.
+- El aviso final "Solución Completada" de la solución automática no llega a mostrarse: al terminar la animación, JavaFX lanza `IllegalStateException: showAndWait is not allowed during animation or layout processing` (comprobado con JavaFX 11). Los movimientos sí se completan.
 - Ranking o guardado de partidas: no existe.
 - El JAR de `dist/` ahora arranca el juego (`Launcher`), pero sigue sin poder abrir la ventana por sí solo: `dist/lib` no incluye las bibliotecas nativas de JavaFX (usa `java --module-path <SDK>/lib --add-modules javafx.controls,javafx.fxml -jar dist/TorresHanoi.jar`). El repo versiona `build/` y `dist/` (≈ 14 MB de binarios).
 - Rutas de imágenes y sonido relativas al directorio de trabajo (`src/...`); se leen del disco (`File`), no del classpath del JAR.
