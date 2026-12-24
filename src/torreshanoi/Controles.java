@@ -3,6 +3,7 @@ package torreshanoi;
 import java.util.List;
 import java.util.Optional;
 import java.util.Stack;
+import javafx.application.Platform;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -225,7 +226,8 @@ public void mostrarSolucionAutomatica() {
         alert.setTitle("Solución Completada");
         alert.setHeaderText("¡Solución Finalizada!");
         alert.setContentText("Se han completado todos los movimientos necesarios.\n" + "Total de movimientos: " + moves);
-        alert.showAndWait();
+        // JavaFX no permite showAndWait() mientras se procesa una animación
+        Platform.runLater(alert::showAndWait);
     }
     
      /**
