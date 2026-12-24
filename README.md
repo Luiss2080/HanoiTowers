@@ -12,9 +12,10 @@
   <p>
     <a href="#-inicio-rápido">Inicio rápido</a> ·
     <a href="#-características">Características</a> ·
-    <a href="#-arquitectura">Arquitectura</a> ·
+    <a href="#️-arquitectura">Arquitectura</a> ·
     <a href="#-pruebas">Pruebas</a> ·
-    <a href="#-lo-que-todavía-no-existe">Limitaciones</a>
+    <a href="#-lo-que-todavía-no-existe">Limitaciones</a> ·
+    <a href="#-contribuir">Contribuir</a>
   </p>
 </div>
 
@@ -24,26 +25,6 @@ algoritmo recursivo. Es un proyecto académico de escritorio: **no** es una apli
 guardadas, red ni pruebas automatizadas.
 
 ## 🎬 Vista rápida
-
-Flujo real de uso, comprobado en la ventana (imágenes en [Capturas](#-capturas)). El repositorio trae los JAR de JavaFX
-sin las bibliotecas nativas, así que para abrirla hace falta un JavaFX instalado aparte:
-
-```text
-Menú "Nueva Partida" (Ctrl+N)  -->  elegir número de discos (1 a 10)
-        |
-        v
-Arrastrar el disco superior de una torre a otra  --> si el disco es mayor que el de destino: "Movimiento Incorrecto"
-        |
-        v
-Contador de movimientos + cronómetro mm:ss visibles en el lienzo
-        |
-        v
-Los n discos en la 3.ª torre --> "Perfectooo!!!!" si moves = 2^n - 1, si no "Bien Hecho!!!!"
-        |
-        +--> Botón "Solución Automática": anima los 2^n - 1 movimientos (0,5 s cada uno) y abre la lista de pasos
-```
-
-## 📱 Capturas
 
 Capturas reales de la aplicación en ejecución, tomadas en una pantalla virtual de Linux (Xvfb). El marco de la ventana y las fuentes pueden variar en Windows o macOS. Se usó JDK 21 con el paquete `openjfx` de Ubuntu (JavaFX 11).
 
@@ -61,6 +42,24 @@ Capturas reales de la aplicación en ejecución, tomadas en una pantalla virtual
     <td align="center" valign="top"><img src="docs/screenshots/solucion-automatica.png" width="400" alt="Solución automática en marcha con seis discos y la ventana Pasos de la Solución" /><br /><sub>Solución automática con la lista de pasos</sub></td>
   </tr>
 </table>
+
+Flujo real de uso, comprobado en la ventana (imágenes en [Capturas](#-vista-rápida)). El repositorio trae los JAR de JavaFX
+sin las bibliotecas nativas, así que para abrirla hace falta un JavaFX instalado aparte:
+
+```text
+Menú "Nueva Partida" (Ctrl+N)  -->  elegir número de discos (1 a 10)
+        |
+        v
+Arrastrar el disco superior de una torre a otra  --> si el disco es mayor que el de destino: "Movimiento Incorrecto"
+        |
+        v
+Contador de movimientos + cronómetro mm:ss visibles en el lienzo
+        |
+        v
+Los n discos en la 3.ª torre --> "Perfectooo!!!!" si moves = 2^n - 1, si no "Bien Hecho!!!!"
+        |
+        +--> Botón "Solución Automática": anima los 2^n - 1 movimientos (0,5 s cada uno) y abre la lista de pasos
+```
 
 ## ✨ Características
 
@@ -170,6 +169,11 @@ También puedes abrir la carpeta como proyecto en **Apache NetBeans** con una bi
 No hay pruebas automatizadas (ni carpeta `test/`). `Solución Automática` reinicia el tablero (movimientos y cronómetro) antes de reproducir la solución; la reproducción se comprobó en la ventana, completa con 3 discos y en parte con 6. Verificación manual: jugar una partida con distintos números de
 discos y contrastar el contador con 2^n − 1.
 
+## 🔒 Seguridad
+
+- Juego de escritorio sin cuentas, sin base de datos y sin conexión a internet.
+- El repositorio incluye el ejecutable `dist/TorresHanoi.jar`, compilado desde este mismo código. Si prefieres no usarlo, compílalo tú con los pasos de [Inicio rápido](#-inicio-rápido).
+
 ## 🚧 Lo que todavía no existe
 
 - Pruebas unitarias, CI y LICENSE.
@@ -179,6 +183,10 @@ discos y contrastar el contador con 2^n − 1.
 - Rutas de imágenes y sonido relativas al directorio de trabajo (`src/...`); se leen del disco (`File`), no del classpath del JAR.
 - Nombres de clase fuera de la convención Java (`material`, `solucion_Automatica`) y la clase se llama `TorresHannoi`.
 - `nbproject/private/` (rutas locales del autor) está versionado.
+
+## 🤝 Contribuir
+
+¡Las contribuciones son bienvenidas! Para errores o ideas, abre un [issue](../../issues/new). Para cambios de código, haz un fork, crea una rama y envía un pull request explicando qué cambia y cómo lo probaste.
 
 ## 📄 Licencia
 
